@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — SmartAlarm</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0C14;
+      --bg2: #161523;
+      --card: #1A1928;
+      --border: #252338;
+      --indigo: #5C6BC0;
+      --indigo-light: #7986CB;
+      --orange: #FF6B35;
+      --text: #E8E8F0;
+      --muted: #9499B7;
+      --subtle: #6B6F8A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      background: var(--indigo);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon svg { width: 24px; height: 24px; }
+    .app-name { font-size: 20px; font-weight: 500; color: var(--text); }
+    .app-sub { font-size: 13px; color: var(--subtle); margin-top: 1px; }
+    main { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 {
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .updated {
+      font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 40px;
+      font-family: 'DM Mono', monospace;
+    }
+    .intro {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--indigo);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    section { margin-bottom: 44px; }
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    p { color: var(--muted); margin-bottom: 14px; font-size: 15px; }
+    p:last-child { margin-bottom: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-top: 16px;
+    }
+    .card-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .card-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .card-item:first-child { padding-top: 0; }
+    .card-label { color: var(--subtle); min-width: 160px; flex-shrink: 0; }
+    .card-val { color: var(--muted); }
+    .tag.warn {
+      display: inline-block;
+      background: #2a1a0a;
+      color: #FF6B35;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 40px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    ul { list-style: none; padding: 0; }
+    ul li {
+      color: var(--muted);
+      font-size: 15px;
+      padding: 6px 0 6px 20px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    ul li:last-child { border-bottom: none; }
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--indigo-light);
+      font-size: 13px;
+    }
+    .contact-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--indigo);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-label { font-size: 12px; color: var(--subtle); margin-bottom: 3px; }
+    .contact-val { font-size: 15px; color: var(--indigo-light); font-family: 'DM Mono', monospace; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--subtle);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 24px; }
+      .card-item { flex-direction: column; gap: 4px; }
+      .card-label { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="icon">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 10C6 7 8 5 12 5C16 5 18 7 18 10V14L19.5 16H4.5L6 14V10Z" fill="white"/>
+      <path d="M4 16H20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="12" cy="18" r="1.5" fill="#FF6B35"/>
+      <circle cx="18" cy="5" r="2" fill="#FF6B35"/>
+    </svg>
+  </div>
+  <div>
+    <div class="app-name">SmartAlarm</div>
+    <div class="app-sub">Intelligent alarm with real-time traffic monitoring</div>
+  </div>
+</header>
+
+<main>
+  <h1>Privacy Policy</h1>
+  <div class="updated">Last updated: April 2026</div>
+
+  <div class="intro">
+    SmartAlarm was built with your privacy in mind. This policy clearly explains what data is used, why, and how it is protected. No personal data is sold or shared with third parties for commercial purposes.
+  </div>
+
+  <section>
+    <h2>Data collected and used</h2>
+    <p>SmartAlarm only uses the data strictly necessary for the app to function.</p>
+    <div class="card">
+      <div class="card-item">
+        <span class="card-label">Location</span>
+        <span class="card-val">Used to calculate travel time to the alarm destination via Google Maps. Collected in the background only when an alarm is active.</span>
+      </div>
+      <div class="card-item">
+        <span class="card-label">Destination address</span>
+        <span class="card-val">Entered by the user when creating an alarm. Stored locally on the device. Sent to Google Maps only for route calculation.</span>
+      </div>
+      <div class="card-item">
+        <span class="card-label">Alarm schedules</span>
+        <span class="card-val">Stored exclusively on the user's device. Never transmitted to external servers.</span>
+      </div>
+      <div class="card-item">
+        <span class="card-label">Subscription status</span>
+        <span class="card-val">Managed by Google Play Billing. SmartAlarm does not store payment or credit card data.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Data we do not collect</h2>
+    <ul>
+      <li>Name, email, or any personally identifiable information</li>
+      <li>Route history or previous locations</li>
+      <li>Behavioral data or usage analytics</li>
+      <li>Contacts, camera, microphone, or gallery</li>
+      <li>Data from other installed applications</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Google Maps</h2>
+    <p>SmartAlarm uses Google Maps services to calculate routes and suggest addresses. By using the app, you are also subject to <a href="https://policies.google.com/privacy" style="color: var(--indigo-light);">Google's Privacy Policy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Storage and security</h2>
+    <p>All SmartAlarm data — alarms, destinations, and settings — is stored locally on your device using Android's secure storage. We do not operate our own servers. There is no user account, login, or cloud synchronization.</p>
+    <p>The Google Maps API key is restricted to the app's package name and signing certificate, preventing unauthorized use.</p>
+  </section>
+
+  <section>
+    <h2>Permissions used</h2>
+    <div class="card">
+      <div class="card-item">
+        <span class="card-label">Precise location</span>
+        <span class="card-val">To calculate the starting point at the time of the alarm. <span class="tag warn">Required</span></span>
+      </div>
+      <div class="card-item">
+        <span class="card-label">Background location</span>
+        <span class="card-val">To monitor traffic while an alarm is active, even when the app is closed. <span class="tag warn">Required</span></span>
+      </div>
+      <div class="card-item">
+        <span class="card-label">Notifications</span>
+        <span class="card-val">To alert the user about traffic changes and trigger the alarm. <span class="tag warn">Required</span></span>
+      </div>
+      <div class="card-item">
+        <span class="card-label">Alarms and reminders</span>
+        <span class="card-val">To schedule alarms accurately even when the device is in battery-saving mode. <span class="tag warn">Required</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your rights</h2>
+    <p>Since all data is stored locally on your device, you have full control over it. To delete all SmartAlarm data, simply uninstall the app — no additional action is required on our part.</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If this policy is updated, the new version will be published on this page with a revised date. We recommend checking back periodically.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="contact-box">
+      <div class="contact-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 6l-10 7L2 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-label">Privacy questions or requests</div>
+        <div class="contact-val">eolivion.io@gmail.com</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 SmartAlarm · All rights reserved
+</footer>
+
+</body>
+</html>
