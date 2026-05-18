@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account — SmartAlarm</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0C14;
+      --bg2: #161523;
+      --card: #1A1928;
+      --border: #252338;
+      --indigo: #5C6BC0;
+      --indigo-light: #7986CB;
+      --orange: #FF6B35;
+      --red: #EF5350;
+      --text: #E8E8F0;
+      --muted: #9499B7;
+      --subtle: #6B6F8A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.75; min-height: 100vh; }
+    header { border-bottom: 1px solid var(--border); padding: 28px 24px; display: flex; align-items: center; gap: 14px; max-width: 600px; margin: 0 auto; }
+    .icon { width: 44px; height: 44px; background: var(--indigo); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .icon svg { width: 24px; height: 24px; }
+    .app-name { font-size: 20px; font-weight: 500; }
+    .app-sub { font-size: 13px; color: var(--subtle); margin-top: 1px; }
+    main { max-width: 600px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 { font-size: 28px; font-weight: 500; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: var(--subtle); margin-bottom: 40px; }
+    .warning-box { background: #1a0f0f; border: 1px solid #3a1a1a; border-left: 3px solid var(--red); border-radius: 10px; padding: 16px 20px; margin-bottom: 32px; }
+    .warning-title { font-size: 14px; font-weight: 500; color: var(--red); margin-bottom: 6px; }
+    .warning-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .what-deleted { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 32px; }
+    .what-deleted-title { font-size: 12px; font-weight: 500; letter-spacing: 2px; color: var(--subtle); text-transform: uppercase; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .what-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+    .what-item:last-child { border-bottom: none; }
+    .what-item::before { content: '✕'; color: var(--red); font-size: 12px; font-weight: 500; flex-shrink: 0; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+    input, select, textarea { width: 100%; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.15s; }
+    input:focus, select:focus, textarea:focus { border-color: var(--indigo); }
+    select option { background: var(--bg2); }
+    textarea { resize: vertical; min-height: 100px; }
+    .confirm-check { display: flex; align-items: flex-start; gap: 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 24px; cursor: pointer; }
+    .confirm-check input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--red); cursor: pointer; }
+    .confirm-check-label { font-size: 13px; color: var(--muted); line-height: 1.5; cursor: pointer; }
+    .submit-btn { width: 100%; padding: 14px; background: var(--red); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.15s; }
+    .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .submit-btn:not(:disabled):hover { opacity: 0.9; }
+    .success { display: none; background: #1a2a1a; border: 1px solid #2a3a2a; border-left: 3px solid #66BB6A; border-radius: 10px; padding: 20px 24px; margin-top: 24px; }
+    .success-title { font-size: 15px; font-weight: 500; color: #66BB6A; margin-bottom: 6px; }
+    .success-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .note { font-size: 12px; color: var(--subtle); margin-top: 16px; line-height: 1.6; text-align: center; }
+    .note a { color: var(--indigo-light); text-decoration: none; }
+    footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; font-size: 12px; color: var(--subtle); max-width: 600px; margin: 0 auto; }
+    @media(max-width:500px){ h1 { font-size: 22px; } }
+  </style>
+</head>
+<body>
+ 
+<header>
+  <div class="icon">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 10C6 7 8 5 12 5C16 5 18 7 18 10V14L19.5 16H4.5L6 14V10Z" fill="white"/>
+      <path d="M4 16H20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="12" cy="18" r="1.5" fill="#FF6B35"/>
+      <circle cx="18" cy="5" r="2" fill="#FF6B35"/>
+    </svg>
+  </div>
+  <div>
+    <div class="app-name">SmartAlarm</div>
+    <div class="app-sub">Account deletion request</div>
+  </div>
+</header>
+ 
+<main>
+  <h1>Delete your account</h1>
+  <div class="subtitle">This action is permanent and cannot be undone.</div>
+ 
+  <div class="warning-box">
+    <div class="warning-title">⚠️ This action is irreversible</div>
+    <div class="warning-body">Once submitted, your account and all associated data will be permanently deleted within 30 days. Active subscriptions will be cancelled and no refunds will be issued for unused time.</div>
+  </div>
+ 
+  <div class="what-deleted">
+    <div class="what-deleted-title">What will be deleted</div>
+    <div class="what-item">Account and authentication data</div>
+    <div class="what-item">All configured alarms and destinations</div>
+    <div class="what-item">App settings and preferences</div>
+    <div class="what-item">Active subscription (no refund)</div>
+  </div>
+ 
+  <form id="deleteForm" onsubmit="handleSubmit(event)">
+    <div class="form-group">
+      <label>Email address linked to your account *</label>
+      <input type="email" id="email" placeholder="your@email.com" required/>
+    </div>
+ 
+    <div class="form-group">
+      <label>Reason for deletion (optional)</label>
+      <select id="reason">
+        <option value="">Select a reason...</option>
+        <option value="not_using">I no longer use the app</option>
+        <option value="privacy">Privacy concerns</option>
+        <option value="switching">Switching to another app</option>
+        <option value="technical">Technical issues</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+ 
+    <div class="form-group">
+      <label>Additional comments (optional)</label>
+      <textarea id="comments" placeholder="Tell us more..."></textarea>
+    </div>
+ 
+    <div class="confirm-check">
+      <input type="checkbox" id="confirm" onchange="toggleBtn()"/>
+      <label class="confirm-check-label" for="confirm">
+        I understand that this action is <strong style="color:#E8E8F0">permanent and irreversible</strong>. My account, alarms, and data will be permanently deleted. Any active subscription will be cancelled without refund.
+      </label>
+    </div>
+ 
+    <button class="submit-btn" id="submitBtn" type="submit" disabled>
+      Delete my account permanently
+    </button>
+  </form>
+ 
+  <div class="success" id="successMsg">
+    <div class="success-title">✓ Request received</div>
+    <div class="success-body">Your account deletion request has been submitted. Your account and all associated data will be permanently deleted within <strong style="color:#E8E8F0">30 days</strong>. You will receive a confirmation email at the address provided.</div>
+  </div>
+ 
+  <div class="note">
+    Changed your mind? Simply ignore this request and your account will remain active.<br>
+    Questions? Contact us at <a href="mailto:eolivion.io@gmail.com">eolivion.io@gmail.com</a><br><br>
+    <a href="https://eolivion.github.io/smartalarm-privacy">Privacy Policy</a>
+  </div>
+</main>
+ 
+<footer>
+  © 2026 SmartAlarm · All rights reserved
+</footer>
+ 
+<script>
+function toggleBtn() {
+  document.getElementById('submitBtn').disabled = !document.getElementById('confirm').checked;
+}
+ 
+function handleSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const reason = document.getElementById('reason').value;
+  const comments = document.getElementById('comments').value;
+ 
+  // Send email via mailto as fallback
+  const subject = encodeURIComponent('Account Deletion Request — SmartAlarm');
+  const body = encodeURIComponent(
+    `Account Deletion Request\n\nEmail: ${email}\nReason: ${reason || 'Not specified'}\nComments: ${comments || 'None'}\n\nSubmitted: ${new Date().toISOString()}`
+  );
+ 
+  window.location.href = `mailto:eolivion.io@gmail.com?subject=${subject}&body=${body}`;
+ 
+  document.getElementById('deleteForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+</script>
+ 
+</body>
+</html>
+ 
